@@ -14,7 +14,7 @@ This was a class project to take apart a chainsaw and analyze a fluid component 
 
 Our dissection process began when JJ removed the housing for the chainsaw. I removed the guide bar, throttle, and began to take out the fly wheel. I used a crowbar and socket wrench to remove the nut holding it down, but was unable to physically take it off that day. Ronan then took apart the engine, and Calvin and Joey were able to remove the carburetor, fly wheel, and spark plug. JJ, Joey, and Calvin then came back and disassembled the carburetor and JJ and Joey sawed it in half so we had access to a cross section of the Venturi. 
 
-![Chainsaw](/assets/images/chainsaw.png)
+![Chainsaw]({{ "/assets/images/chainsaw.png" | relative_url }}){: .inline-image-r style="width: 450px"}
 
 #### The Making of the Videos
 
