@@ -3,7 +3,7 @@ layout: project
 title: Fluid Mechanical Dissection
 description: Fluid Mechanical Dissection will go here
 technologies: []
-image: 
+image: /assets/images/caruretor.jpg
 ---
 
 ## Fluid Mechanical Dissection of a Chainsaw Carburetor
@@ -22,4 +22,4 @@ To make the dissection video we all wrote the script together, Calvin, Ben, JJ, 
 
 Watch our fluid mechanical dissection video about the chainsaw carburetor on youtube here:
 
-[![Watch our Fluid Mechanical Dissection](https://youtu.be/yjg3w1VkN18){: .img-medium .align-center}](https://youtu.be/yjg3w1VkN18)
+[![Fluid Mechanical Dissection ](https://youtu.be/yjg3w1VkN18)](https://youtu.be/yjg3w1VkN18)
