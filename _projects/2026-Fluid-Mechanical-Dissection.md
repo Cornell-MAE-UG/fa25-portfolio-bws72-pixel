@@ -2,8 +2,8 @@
 layout: project
 title: Fluid Mechanical Dissection
 description: Fluid Mechanical Dissection will go here
-technologies: []
-image: /assets/images/caruretor.jpg
+technologies: Wrenches, Screw Drivers, Crowbar, Band Saw
+image: /assets/images/carburetor.jpg
 ---
 
 ## Fluid Mechanical Dissection of a Chainsaw Carburetor
@@ -14,6 +14,8 @@ This was a class project to take apart a chainsaw and analyze a fluid component 
 
 Our dissection process began when JJ removed the housing for the chainsaw. I removed the guide bar, throttle, and began to take out the fly wheel. I used a crowbar and socket wrench to remove the nut holding it down, but was unable to physically take it off that day. Ronan then took apart the engine, and Calvin and Joey were able to remove the carburetor, fly wheel, and spark plug. JJ, Joey, and Calvin then came back and disassembled the carburetor and JJ and Joey sawed it in half so we had access to a cross section of the Venturi. 
 
+![Chainsaw](/assets/images/chainsaw.heic)
+
 #### The Making of the Video
 
 To make the dissection video we all wrote the script together, Calvin, Ben, JJ, and Joey researched the carburetor in the book “small gas engines” by Alfred C Roth, focusing on the venturi and fuel injection with an emphasis on the high and low speed needle valves, Joey recorded clips for the video, and Ronan edited the videos.
@@ -22,4 +24,4 @@ To make the dissection video we all wrote the script together, Calvin, Ben, JJ, 
 
 Watch our fluid mechanical dissection video about the chainsaw carburetor on youtube here:
 
-[![Fluid Mechanical Dissection ](https://youtu.be/yjg3w1VkN18)](https://youtu.be/yjg3w1VkN18)
+[![Video thumbnail](https://img.youtube.com/vi/yjg3w1VkN18/hqdefault.jpg)](https://youtu.be/yjg3w1VkN18)
