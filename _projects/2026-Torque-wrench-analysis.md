@@ -24,9 +24,20 @@ dimensions and such
 
 From these calculations, I made a MATLAB function, wrench_calcs.m, to compute them for me, and another, print_results.m, to print them to the console for me. Finally, I wrote a script, wrench_testing.m, to run the calculations for the baseline design, and any future designs. 
 
+The results I got are as follows:
+
+```console
+Results for design iteration 1, M42 Steel:
+Max stress: 35.56 ksi
+Xo = 10.41, strength factor of safety. 
+Xk = 1.06, fracture toughness factor of safety. Requirement not met.
+Xs = 4.22, fatigue stress factor of safety. 
+vp = 0.42, deflection at end. Requirement not met.
+```
+
 #### wrench_calcs.m
 
-```MATLAB
+```Matlab
 function results = wrench_calcs(T, L, h, b, a, E, sigma_fail, KIC, sigma_fatigue)
 
 % Output: a vector of length 5: [Xo, Xk, Xs, vp, sig_max]
@@ -60,7 +71,7 @@ end
 
 #### print_results.m
 
-```MATLAB
+```Matlab
 function print_results(iteration, material, results, reqs)
 % argument iteration is an int, the design iteration number
 % argument material is a string, the material used
@@ -82,7 +93,7 @@ end
 
 #### wrench_testing.m
 
-```MATLAB
+```Matlab
 clear; clc; close;
 % Design requirements
 Xo = 2; % Required strength factor of safety
