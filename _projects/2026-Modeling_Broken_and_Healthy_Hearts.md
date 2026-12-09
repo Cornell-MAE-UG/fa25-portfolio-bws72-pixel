@@ -14,7 +14,7 @@ My part was on diseases and heart conditions, and how they can be modeled using 
 <iframe src="{{ '/assets/MAE3260_FinalGroupWork.docx.pdf' | relative_url }}"
         width="100%" height="600px" style="border: none;">
   <p>Your browser can't display this PDF.
-  <a href="{{ '/assets/files/my-document.pdf' | relative_url }}">Download it here</a>.</p>
+  <a href="{{ '/assets/MAE3260_FinalGroupWork.docx.pdf' | relative_url }}">Download it here</a>.</p>
 </iframe>
 
 Open or download the [final group-work report (PDF)]({{ "/assets/MAE3260_FinalGroupWork.docx.pdf" | relative_url }}).
