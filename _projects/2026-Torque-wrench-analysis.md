@@ -129,11 +129,13 @@ print_results(1, name, M42_results, reqs);
 
 An FEM analysis of this baseline design showed a large stress concentration around the drive. Maximum stress increased by a factor of nearly 2.75. The maximum stress outside the stress concentration was around 36 ksi, near the hand calculation prediction. The maximum deflection in the FEA was 0.47 in, slightly higher than the 0.42 in predicted by the hand calculations. 
 
-![Overall stress]({{ "/assets/images/Ansys_overall_stress.png" | relative_url }}){: .inline-image-r style="width: 450px"}
-![Stress concentration]({{ "/assets/images/Ansys_stress_concentrations.png" | relative_url }}){: .inline-image-r style="width: 450px"}
-![Deformation]({{ "/assets/images/Ansys_deformation.png" | relative_url }}){: .inline-image-r style="width: 450px"}
-![Graph of stress at edge]({{ "/assets/images/Ansys_graph_along_line.png" | relative_url }}){: .inline-image-r style="width: 450px"}
+![Overall stress]({{ "/assets/images/Ansys_overall_stress.png" | relative_url }}){: .inline-image-r style="width: 600px"}
 
+![Stress concentration]({{ "/assets/images/Ansys_stress_concentrations.png" | relative_url }}){: .inline-image-r style="width: 600px"}
+
+![Deformation]({{ "/assets/images/Ansys_deformation.png" | relative_url }}){: .inline-image-r style="width: 600px"}
+
+![Graph of stress at edge]({{ "/assets/images/Ansys_graph_along_line.png" | relative_url }}){: .inline-image-r style="width: 600px"}
 
 ## Questions
 
@@ -153,7 +155,14 @@ The displacements are more similar, but the FEM displacement is about 12% higher
 
 I thickened the torque wrench based on calculations I did in MATLAB, shown in the following section. The handle ended with dimensions of 0.5 in x 0.5 in. I also gave the drive a 0.1 in chamfer, and added a circular section around the drive to lessen stress concentrations. 
 
-2. I updated the script wrench_testing.m to include all of my iterations. At first, I included only a graph of the two material indicies on each axis, and did not apply any limits, which steered me in the wrong direction. This is visible by the fact that iterations 3 - 8 in wrench_testing.m are all worse than the baseline design. However, I eventually enforced some limits based on what I had seen in these iterations, and got better results. I ended up settling on Aluminum 7055-T77511 with a handle of 0.5 in x 0.5 in. 
+E = 9.72E6; % psi
+sy = 78.5E3; % psi
+KIC = 24E3; % psi sqrt(in)
+sfatigue = 50E3; % psi
+
+2. The material I ended up settling on was Aluminum 7055-T77511. This has a Young's Modulus of 9.72 Msi, a Poisonn's ratio of 0.323, a yield strength of 78.5 ksi, a fracture strength of 24 ksi sqrt(in), and a fatigue stress of 50 ksi. It has a density of 0.103 lb/in^3, and a cost of $470/ft^3. It has excellent fresh water durability and acceptable salt water durability. It is recyclable, and a machining speed of 210 sfm, which is fairly slow for aluminum. 
+
+I updated the script wrench_testing.m to include all of my iterations. At first, I included only a graph of the two material indicies on each axis, and did not apply any limits, which steered me in the wrong direction. This is visible by the fact that iterations 3 - 8 in wrench_testing.m are all worse than the baseline design. However, I eventually enforced some limits based on what I had seen in these iterations, and got better results. I ended up settling on Aluminum 7055-T77511 with a handle of 0.5 in x 0.5 in. 
 
 <iframe src="{{ '/assets/Material Selection.pdf' | relative_url }}"
         width="100%" height="600px" style="border: none;">
@@ -385,10 +394,38 @@ vp = 1.01 in, deflection at end.
 
 3. 
 
+![Boundary Conditions]({{ "/assets/images/Boundary conditions diagram.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+The geometry in ANSYS with the boundary conditions shown. 
+
+4. Here is my contour plot of Von Mises stress in the wrench. Unfortunately, it is pretty clear that a stress singularity was created. 
+
+![Von Mises Stress]({{ "/assets/images/Von Mises.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+![Stress Singularity]({{ "/assets/images/Stress singularity.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+When looking at the stress along the handle edge, we find a more reasonable max stress. This however, does not include results from the stress concentration outside of the singularity. 
+
+![Von Mises along edge]({{ "/assets/images/Von Mises along edge.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+![Von Mises Graph]({{ "/assets/images/Von Mises Graph.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+5. The maximum Von Mises stress anywhere is 441 ksi, which is around 6 times greater than the yeild stress. This is caused by a stress singularity. The results from looking at the stress on the edge show a max stress of around 27 ksi, which is actually lower than the hand calculations predicted. This makes sense though, because the CAD model is wider at the location of expected highest stress, and the hand calculations do not take this into account. 
+
+The maximum deflection of the FEM analysis is 1.02 in, just barely meeting the requirement. 
+
+![Deflection]({{ "/assets/images/Deflection.png" | relative_url }}){: .inline-image-f style="width: 600px"}
+
+6. The density of my material is 0.103 lb/in^3, and costs $470/ft^3, or $2.90/lb. It has excellent fresh water durability and acceptable salt water durability. It is recyclable, and a machining speed of 210 sfm, which is fairly slow for aluminum. 
+
+The design has a volume of 4.388 in^3, and using its density its total weight is 0.452 lb, and it costs $12.73. 
+
 ## Reflection
 
 1. Some other considerations that would need to be looked at in order to produce and manufacture and sell this torque wrench would be the amount of scrap material that would be used in manufacturing it, and the size and clunkiness, for lack of a better word, of using a torque wrench that is nearly a foot and a half long. 
 
-2. I would need to become skilled enough with CNC machining to produce such a torque wrench, and learn how to display and or calibrate the value that it is used to measure. 
+2. I would need to become skilled enough with CNC machining to produce such a torque wrench, and learn how to display and or calibrate the value that it is used to measure. I would also need to learn about the effectiveness and error of FEA to be sure my FEM is a good model. 
 
-3. The machine shop at Cornell would be a good spot outside of Google or AI to learn about how to manufacture such a part. 
+3. The machine shop at Cornell would be a good spot outside of Google or AI to learn about how to manufacture such a part. ANSYS guidebooks would also be helpful for this. 
+
+4. Lifelong learning is essential for engineers because engineers are constanly faced with new problems, and the techniques and tools they used to face old problems may not be applicable for the newer, more complicated ones. Engineering methods and technologies are constantly changing and being updated, and it is important to have an understanding of these to stay current and ready to face any challenge in the world of engineering. Finally, as the problems engineerings are trying to solve become more and more complex, those techniques used to face them must also become more complex, and lifelong learning is the only way to be able to take advantage of them. 
